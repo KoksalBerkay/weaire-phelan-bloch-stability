@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,tikz}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={All-Wavelength Bloch Stability of the Flat Weaire--Phelan Foam},pdfauthor={Koksal Berkay Denktas}}
+\newtheorem{theorem}{Theorem}
+\title{All-Wavelength Bloch Stability\\of the Flat Weaire--Phelan Foam}
+\author{Köksal Berkay Denktaş\\[-1pt]\small
+\href{https://orcid.org/0009-0008-9261-1007}{ORCID 0009-0008-9261-1007}}
+\date{21 December 2026}
+\begin{document}\raggedbottom
+\maketitle
+\begin{abstract}
+I give a computer-assisted certificate of local stability for the equal-volume, flat Laguerre realization of the Weaire--Phelan A15 foam at every Bloch wavevector. The reduced Hessian has a lower bound proportional to the squared wavevector, extending the flat part of Jeong's finite-supercell result. A rescaling at zero wavevector removes the singular orders of the translation and weight modes. Enclosures at finitely many nodes and a bound on second derivatives then certify positivity between nodes. The result gives strict local minimality modulo translations for every fixed finite-index period lattice in the flat model. It does not address the curved Plateau foam or global optimality.
+\end{abstract}
+
+\section{Statement and normalization}
+Weaire and Phelan~\cite{WP} found a periodic foam of lower area than Kelvin's. I consider the flat, weighted Voronoi partition associated with their construction~\cite{KS}. Its competitors move the generating sites and adjust their weights to keep the volumes equal. The interfaces stay planar.
+
+Jeong~\cite[Theorem 2.3]{Jeong} certified the flat configuration for eight cells and for a \(2\times2\times2\) array of conventional cubes. The latter tests only the eight characters with coordinates \(0\) or \(\pi\). For instance, repeating three cubes in one direction introduces \(k=(2\pi/3,0,0)\). Does stability persist for every such period, including arbitrarily long ones? This is the flat question in~\cite[Section 5.2(1)]{Jeong}. I fix the period lattice throughout, excluding homogeneous strains. Jeong's later work~\cite[version 2]{Curved} concerns curved films on a single fixed cubic torus.
+
+The conventional period lattice is \(2\mathbb Z^3\). Its cube contains eight cells of volume one. Let \(S\) be the sum of cell surface areas, counting each interface twice. For a Bloch mode use the area per conventional cube and the squared displacement norm summed over its eight sites.
+
+\begin{theorem}
+For each fixed finite-index sublattice of \(2\mathbb Z^3\), flat A15 strictly locally minimizes \(S\) at equal volumes modulo translations and a common weight shift. For \(0\ne k\in[-\pi,\pi]^3\) the reduced Hessian on site displacements satisfies
+\[
+ H_{\rm red}(k)\ \succeq\ \frac{\|k\|_\infty^2}{3000}I .
+\]
+The local neighborhood can depend on the period. The estimate gives no uniform positive gap as \(k\to0\).
+\end{theorem}
+
+The obstacle to a finite check is the origin. Three translation modes and the common weight lose coercivity there, at different orders. I first change coordinates to separate these orders. The resulting matrix extends to zero along each direction, and a second-derivative estimate controls what happens between sampled points.
+
+\section{Cell geometry and the constrained Hessian}
+The conventional cubic period lattice is \(2\mathbb Z^3\). Its eight sites, in order, are
+\[
+ \begin{gathered}
+ (0,0,0),\ (1,1,1),\quad (1/2,0,1),\ (3/2,0,1),\\
+ (1,1/2,0),\ (1,3/2,0),\quad (0,1,1/2),\ (0,1,3/2).
+ \end{gathered}
+\]
+The first two weights are zero, and the other six are \(5/4-\sqrt[3]{2}\). The Laguerre cell of \(x_i\) is the region where \(|x-x_i|^2-w_i\) is minimal over all sites and their period translates.
+
+\begin{figure}[ht]
+\centering
+\input{cells}
+\caption{The two flat cells at the same scale, projected along \((3,5,2)\). The first occurs twice per cube, the second six times. The verifier reconstructs both from the planes.}
+\end{figure}
+
+For a cell centred at \(x_i\), use the displacement \(y=x-x_i\). A neighbouring image \(x_j+2m\) supplies the plane \(a\cdot y=b\), where
+\[
+ a=x_j+2m-x_i,\qquad b=(|a|^2+w_i-w_j)/2 .
+\]
+The verifier loops over \(-2\le m_\alpha\le2\) and excludes the site itself. Outside this range some component of \(a\) has magnitude at least \(6-3/2\). I retain every image with \(4|a|^2\le19\), and check every linearly independent triple of the resulting normals. The normals and their determinants are exact dyadic rationals. Offsets and vertices are enclosed with the arithmetic described in Section~\ref{sec:error}. The retained half-spaces include the axial translates and give a bounded polytope with a strict interior point. Each triple is either infeasible or gives a simple vertex, with slack exceeding \(0.24\) to every other retained plane. The vertex radius is less than \(0.73\). Every omitted plane has \(|a|>2\) and slack at least \(|a|^2/2-0.005-0.73|a|>0\) at all vertices, hence imposes no extra cut. Face cycles are checked by signed cross products, so the approximate angle ordering used to propose them is not taken on faith. The simple polytopes persist on a neighbourhood of the reference configuration.
+
+The first two cells have 12 faces, all at the common plane offset \(b=\sqrt[3]2/2\). The signed tetrahedron formula applied at offset \(b=1\) gives volume \(4\) exactly. Scaling gives volume \(4(\sqrt[3]2/2)^3=1\). The other six cells are equivalent under the symmetries permuting the site orbits, and their volumes sum to six. Their individual volumes are one. For each oriented face, with boundary points \(y_l\), I use
+\[
+ W_f=\sum_l y_l\times y_{l+1},
+ \qquad A_f=\frac{a\cdot W_f}{2|a|},
+ \qquad V_f=\frac{bA_f}{3|a|}.
+\]
+Thus the face area and pyramid volume can be differentiated using only the active planes. If a vertex solves \(Az=b\), the first and mixed second derivatives are
+\[
+ z_u=A^{-1}(b_u-A_u z),\qquad
+ z_{uv}=A^{-1}(b_{uv}-A_u z_v-A_v z_u).
+\]
+In the coordinates centred at the moving site, \(b_{uv}=a_u\cdot a_v\) for the site and weight variables. The verifier applies the product rule to the face expressions and retains ball enclosures for all coefficients.
+
+\subsection*{Stationarity and elimination of the weights}
+Let \(V\) be the vector of all volumes and \(G=V'\). The volume derivative with respect to the weights is a weighted graph Laplacian: an adjacent pair has positive weight \(A_f/(2|a|)\). Increasing \(w_i\) moves a face outward by \(1/(2|a|)\) per unit increment. The adjacency graph is connected: a generic path between interiors crosses only faces. Thus the weight derivative is invertible on the zero-sum slice, and the implicit function theorem solves the volume equations there since total volume is fixed. This works on every finite cover. At any nontrivial Bloch character the same Laplacian has no kernel. Indeed, zero edge energy would make the field constant on the infinite connected graph, incompatible with a nontrivial phase unless it vanishes. Write \(V_{\mathrm I}\) for the sum of the two first-orbit volumes per conventional cell, and put \(L=S-\lambda V_{\mathrm I}\), repeating the same multiplier in each period cell. A change \(\eta\) in the common second-orbit weight determines
+\[
+ \lambda=\frac{\partial_\eta S}{\partial_\eta V_{\mathrm I}}
+       \in 0.3272421415705022+[-9.0,9.0]\cdot10^{-12}.
+\]
+The denominator is bounded away from zero in the computation. Independent coordinate reflections, cyclic permutation, and the interchange of the last two coordinates followed by translation by \((1,1,1)\) preserve the two site types. At either first-orbit site all coordinate reflections fix the site modulo periods. At \((1/2,0,1)\), reflections kill the last two gradient components. The interchange with translation followed by reflection of the first coordinate fixes this site modulo periods and reverses that component. Transitivity covers the remaining sites. The weight gradient is constant on each of the two orbits, and the common-weight gauge and the definition of \(\lambda\) kill both components. A larger-period gradient repeats by conventional translations, so its vanishing follows by testing repeated displacements and weights. I certify the penalized form
+\[
+ K=L''+G^*G .
+\]
+On the equal-volume tangent space \(G\delta=0\) the penalty vanishes. Along any feasible path \(V_{\mathrm I}\) is constant and \(DL=0\) removes the acceleration term. Thus the pullback of \(K\) along the derivative of the weight solution is precisely the reduced Hessian.
+
+\section{Bloch variables and the long-wavelength limit}
+For the site \(x_j+2m\) use the perturbation \(e^{ip\cdot(x_j+2m)}U_j\), with \(p=k/2\) and \(U_j\in\mathbb C^4\) containing the three positions and one weight. In each cell's differentiated expression, a row at \(x\) and a column at \(y\) contribute phase \(e^{ip\cdot(y-x)}\). Sum the eight central cells, treating neighboring images as separate variables until this step. After the normalized eight-site Walsh transform (applied to the four variables at each site), each block has size \(32\). Its finite Fourier symbol is \(K(p)=\sum_\delta A_\delta e^{ip\cdot\delta}\), with 237 offsets. Here the Walsh matrix has entries \(2^{-3/2}(-1)^{\operatorname{popcount}(j\,\&\,l)}\), \(0\le j,l<8\), using bitwise intersection. Signed permutations act unitarily: the affine part of a space-group operation contributes only a common phase in this convention. Orthogonal symmetries reduce the check to
+\[
+ p=s d,\qquad d=(1,u,v),\quad 0\le v\le u\le1,\quad 0\le s\le \pi/2.
+\]
+I verify the slightly larger radial interval \(0\le s\le 8/5\). The first three Walsh coordinates represent common translation and the fourth is the common weight. The other 28 coordinates, called optical below, have zero site average. In the following formulas these coordinates are numbered \(0,1,2,3\). With \(B_{a,3}=d_a/2\) for \(a=0,1,2\) and all other entries zero, set
+\[
+ P_s=I+i s B,\quad D_s=\operatorname{diag}(s^{-1},s^{-1},s^{-1},s^{-2},1,\ldots,1),
+ \qquad \widetilde K=D_s P_s^*K P_s D_s .
+\]
+This congruence regularizes the small eigenvalues; applying a fixed positive threshold directly to \(K\) would not work near the origin.
+
+\subsection*{Why the singular powers cancel}
+Work in a fixed frame centered at the unperturbed central site. Write \(h_i,h_j\) for displacements and \(\omega_i,\omega_j\) for weight changes, with \(a\) the reference neighbor vector. The new plane has normal \(a+h_j-h_i\) and offset
+\[
+ \tfrac12\left(|a+h_j|^2-|h_i|^2+w_i-w_j+\omega_i-\omega_j\right).
+\]
+In these coordinates the area and volume of a cell are smooth functions of its planes alone. The only second differential of the plane data is the offset term
+\[
+ h_j^U\cdot h_j^V-h_i^U\cdot h_i^V.
+\]
+For the full sum it equals the first-order plane change from the weight field \(r_j=-2h_j^U\cdot h_j^V\). Hence its contribution to the Lagrangian Hessian is \(DL[(0,r)]=0\). Use bilinear variations of opposite phases on a finite cover, then continuity from the dense set of periodic phases. The penalty already uses only first differentials.
+
+After removing a common phase, a translation column has \(h_i=t,\ h_j=e^{ip\cdot a}t\), with zero weight change. Its plane changes are \(O(s)\) for the normal but generally \(O(1)\) for the offset. At zero the full column is in the kernel by translation invariance. For the corrected weight column take \((h_i,\omega_i)=(ip/2,1)\) and multiply by \(e^{ip\cdot a}\) at the neighbor. The changes are
+\[
+ \tfrac{ip}{2}(e^{ip\cdot a}-1),\qquad
+ \tfrac12[1+(ip\cdot a-1)e^{ip\cdot a}],
+\]
+both \(O(s^2)\). Thus the weight--weight entry starts at order four and its optical pairings at order two. Inversion sends a translation column to its negative at \(-p\) and the corrected weight column to its counterpart at \(-p\). Their pairing is odd, hence \(O(s^3)\). The translation block is even and starts at order two, and translation--optical entries are \(O(s)\). These identities precede all floating-point evaluation.
+
+\subsection*{Removing the singularity}
+Writing \(q=(1,1,1,2,0,\ldots,0)\), an entry at order \(s^m\) in the corrected Fourier coefficient has denominator \(s^{q_i+q_j-m}\). Put \(z=d\cdot\delta\). The powers just proved imply that the discarded Taylor polynomials cancel \emph{after summation} over offsets and coefficient orders. This permits substitution of the entire function
+\[
+ E_n(s,z)=\frac{e^{isz}-\sum_{\ell=0}^{n-1}(isz)^\ell/\ell!}{s^n},
+ \qquad n=q_i+q_j-m .
+\]
+At \(s=0\) set \(E_n=(iz)^n/n!\), with \(E_0=1\). Elsewhere \(E_0=e^{isz}\). The corrected coefficient polynomial is \(A_\delta+i s(A_\delta B-B^TA_\delta)+s^2 B^TA_\delta B\). The integral Taylor remainder gives
+\[
+ |E_n|\le |z|^n/n!,\qquad
+ |\partial_s^2E_n|\le 2|z|^{n+2}/(n+2)!,\qquad
+ \partial_z E_n=iE_{n-1}\quad(n\ge1)
+\]
+and \(\partial_zE_0=isE_0\). For example, for \(n\ge1\) integrate \((iz)^n(1-t)^{n-1}e^{itsz}/(n-1)!\) on \(0\le t\le1\). Differentiating twice in \(s\) inserts \(-t^2z^2\), giving the stated factorial. For an angular coordinate \(y=u,v\) and a coefficient \(c(d)\), bound
+\[
+ \partial_y^2(cE_n)=c_{yy} E_n+2c_y z_y\partial_z E_n+c z_y^2\partial_z^2 E_n .
+\]
+The verifier sums absolute monomial bounds for the degree-two coefficients on the unit square. It maximizes \(|z|\) at its corners and uses \(|s|\le8/5\). Each derivative matrix is Hermitian, so its largest absolute row sum bounds its operator norm.
+
+\section{The continuous certificate}\label{sec:error}
+\paragraph{Coefficient arithmetic.}
+Assume round-to-nearest IEEE binary64 basic operations with gradual underflow. The geometry and coefficients are computed in centre-radius binary64 enclosures. Let \(u_0=2^{-53}\) and \(\varepsilon=16u_0\). A sum or product takes its usual real-interval radius estimate, adds \(\varepsilon\) times the absolute rounded centre plus \(10^{-200}\), and inflates the result by \(1+4\varepsilon\). For a reciprocal of \(c\pm r\), the estimate is \(r/(|c|(|c|-r))\), enlarged using \(1+6\varepsilon\) and the corresponding centre allowance. With \(\gamma_m=mu_0/(1-mu_0)\), each nonnegative contribution to an uninflated radius encounters fewer than 16 roundings. For the reciprocal this includes forming the positive difference \(|c|-r\) and the product in the denominator. Reciprocals here are of nonzero dyadic determinants, face norms, three or the volume derivative bounded away from zero. The inflation exceeds \(\gamma_{16}\) even allowing for the final multiplication. The additive allowance dominates absolute underflow errors. Integer powers check both the rational radical brackets and the actual binary center-radius inputs. Determinants of the dyadic normals are exact; finite-precision face sorting is only a proposal, checked against strict ball predicates. For the final coefficient and derivative tests the program uses stricter cutoffs than the following rounded bounds. The computed coefficient entries have absolute upper bound \(6\) and radius below \(6\cdot10^{-11}\). The three second-derivative row bounds are below \(247,236,236\), respectively. Using 260 allows for summation error in these nonnegative bounds: even a chain of \(10^5\) operations has relative bound less than \(1.2\cdot10^{-11}\).
+
+\paragraph{Node arithmetic.}
+The following budgets are for the Hermitian matrix formed from the computed lower triangle, taking real diagonal entries. For a complex number I bound its modulus, using the sum of absolute components when checking the residual.
+
+Start with the terms \(j=0,\ldots,43\) of \(E_4=\sum_{j\ge0}z^4(isz)^j/(j+4)!\). Since \(\|\delta\|_1\le4\), the exact and rounded arguments satisfy \(|z|\le4.001,\ |sz|\le6.401\). The tail is bounded by
+\[
+ \frac{257(6.401)^{44}}{48!(1-6.401/49)}<10^{-22}.
+\]
+The absolute partial sum is at most \(\sum_{j=0}^{43}259(6.41)^j/(j+4)!<83\). To separate errors in the grid and the series, first hold the rounded \(s,z\) fixed. Each term passes through at most four initial operations, 43 steps of multiplication and division using the rounded product \(sz\), and 44 additions. Even counting the error of \(sz\) separately at every step gives fewer than 300 operations on each path. Thus the summation error is at most \(83\gamma_{300}\), apart from negligible underflow.
+
+Use \(E_{n-1}=sE_n+(iz)^{n-1}/(n-1)!\) four times. The total amplification of the initial error is below \(6.58\). Each new step contributes less than \(10^{-12}\) locally: \(|E_n|<17\) by the integral bound and the added monomial has modulus below 11. The grid divisions give absolute errors below \(2u_0\) per coordinate and the dot product error including its inputs is below \(10^{-14}\). The integral formula bounds both first derivatives by 20 on the enlarged range, using \(|\partial_s E_n|\le |z|^{n+1}/(n+1)!\). Hence \(3\cdot10^{-9}\) per kernel safely covers both sources.
+
+The coefficient envelopes for the three orders before multiplying \(E_n\) are \(6,18,13.5\), by the column sums of \(B\). Their combined radius is at most \(6.25\cdot6\cdot10^{-11}+10^{-13}\), including input rounding and evaluation of the two short polynomials. Indeed each expanded monomial passes through fewer than 20 operations, including coordinate rounding, and \(37.5\gamma_{20}<10^{-13}\). The row uncertainty is bounded by
+\[
+ 237\cdot32\big(37.5\cdot3\cdot10^{-9}+17\cdot3.751\cdot10^{-10}\big)<0.00091 .
+\]
+There are at most \(3\cdot237\) multiply-add pairs in a component. Bounding their error by \(2\gamma_{1500}\cdot237\cdot32\cdot38\cdot17\) adds less than \(2\cdot10^{-6}\) per row.
+
+\paragraph{Checking a node.}
+The Cholesky routine only proposes a triangular factor \(F\). For the rounded matrix \(M\) it checks every real and imaginary component of \(F\) against 10 and the maximum absolute row sum of \(M-\mu I-FF^*\) against \(10^{-8}\). Both halves of the residual contribute to the row sums. For the residual calculation, a matrix entry has modulus at most \(237\cdot38\cdot17\), and each component of a product sum is bounded in absolute sum by \(32\cdot200\). Even \(64\gamma_{300}(237\cdot38\cdot17+1+6400)<10^{-6}\) covers the row arithmetic including subtraction of the shift. The total error is below \(0.002\). Since \(FF^*\succeq0\), acceptance at \(0.250\) or \(0.072\) gives true lower bounds \(0.248\) or \(0.070\), respectively.
+
+\paragraph{Covering the continuum.}
+Begin with side \(1/20\) boxes in the symmetry region. If any corner misses the higher threshold, subdivide into eight boxes of side \(1/40\), requiring the lower threshold at all their corners. Across a box with side \(h\), tensor linear interpolation gives an operator error bounded by \(3\cdot260h^2/8\): apply the one-dimensional second-derivative estimate successively and use that interpolation is a convex combination. At diagonal boxes a corner above \(v=u\) is tested by swapping \(u,v\). This permutation preserves the translation and weight subspaces and transforms \(B(d)\) covariantly, so the two rescaled matrices are unitarily equivalent. The interpolation uses the actual matrices on the full box, with symmetry transferring only the corner inequalities. The margins are
+\[
+ 0.248-3\cdot260/(8\cdot20^2)=17/4000,\qquad
+ 0.070-3\cdot260/(8\cdot40^2)=29/3200 .
+\]
+Both exceed \(1/300\). Thus \(\widetilde K\succeq I/300\) everywhere on the cover, not only at evaluated wavevectors. The replay log records the node and box counts.
+
+To return to physical positions, write the transformed variables as translation \(a\), weight \(b\), and optical variables \(\xi\). For \(s>0\) the map \(P_sD_s\) is invertible. Apply it to these variables and restrict the output to \(G\delta=0\). The rescaling gives \(s\,\delta x_{\rm mean}=a+i d b/2\) and \(s\,\delta x_{\rm optical}=s\,\xi_{\rm pos}\). By Cauchy--Schwarz, \(|a+i d b/2|^2\le (1+|d|^2/4)(|a|^2+|b|^2)\). Since \(|d|^2\le3\) and \(s^2<5/2\) in the physical zone, \(s^2\|\delta x\|^2\le(5/2)(|a|^2+|b|^2+\|\xi\|^2)\). With \(s=\|k\|_\infty/2\) this gives the stated \(1/3000\) bound. At zero the optical principal block of \(\widetilde K\) is the original optical block of \(K(0)\), since \(P_sD_s\) fixes all optical columns. Thus positivity survives there after removing common translations and the weight gauge. For a fixed finite-index sublattice \(\Lambda\), the characters of \(2\mathbb Z^3/\Lambda\) give exactly the required blocks. The weight solution and the constrained Hessian commute with translations, so this decomposition applies on the tangent space as well. Positive definiteness on that finite-dimensional slice implies strict local minimality. The smallest nonzero wavevector can shrink as the period grows, as expected.
+
+This proves Theorem~1.
+
+\clearpage\section*{Certificate replay summary}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check & Replay value\\
+\midrule
+Fourier offsets & 237\\
+Distinct Bloch nodes & 34,545\\
+Initial coarse boxes & 6,720\\
+Coarse boxes accepted without subdivision & 3,056\\
+Coarse boxes subdivided & 3,664\\
+Fine boxes after subdivision & 29,312\\
+Largest computed Cholesky row residual & $1.994\cdot10^{-15}$\\
+Smallest square-root pivot among accepted nodes & $0.04732655\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are \(32(20\cdot21/2)=6720\) coarse boxes. A second traversal of the cached grid checks every box for either eight high-threshold corners or all \(3^3\) low-threshold nodes of its refined stencil. The verifier reconstructs the geometry from the eight sites. The table gives rounded diagnostics of the reference run. Only the explicit inequalities and a complete cover are needed for the proof.
+
+\paragraph{Reproducibility and scope.}
+The archive includes the Node.js verifier and its replay log. Lean checks selected exact inequalities for the radicals, Taylor and error bounds, grid sizes, interpolation margins and final scaling. The geometry, floating-point implementation, matrix cover and analytic reduction are outside this formalization. The conclusion concerns flat cells at fixed lattice and does not imply global Kelvin optimality.
+
+\paragraph{AI usage.}
+GPT-6.2 Astra Max assisted with the Bloch reduction, small-wavevector scaling and development of the numerical verifier.
+
+\begin{thebibliography}{2}
+\bibitem{WP} D. Weaire and R. Phelan,
+\emph{A counter-example to Kelvin's conjecture on minimal surfaces},
+Philosophical Magazine Letters \textbf{69} (1994), 107--110.
+\href{https://doi.org/10.1080/09500839408241577}{doi:10.1080/09500839408241577}.
+\bibitem{KS} R. Kusner and J. M. Sullivan,
+\emph{Comparing the Weaire--Phelan equal-volume foam to Kelvin's foam},
+Forma \textbf{11} (1996), 233--242.
+\bibitem{Jeong} M. Jeong,
+\emph{Certified multi-cell Laguerre local optimality, kernel-checked universal-cover rigidity,
+and point-defect spectroscopy of the Weaire--Phelan (A15) foam},
+HexagonMath 2612.00384v1 (2026).
+\href{https://hexagonmath.org/pdf/2612.00384v1}{Preprint}.
+\bibitem{Curved} M. Jeong,
+\emph{Existence and quantitative local minimality of the Weaire--Phelan foam on a fixed cubic torus},
+version 2.0.0 (2026), \href{https://doi.org/10.5281/zenodo.25474964}{doi:10.5281/zenodo.25474964}.
+\end{thebibliography}
+\end{document}

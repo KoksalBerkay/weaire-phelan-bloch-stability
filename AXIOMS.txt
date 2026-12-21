@@ -1,0 +1,11 @@
+'A15Checks.cubeRootBracket' does not depend on any axioms
+'A15Checks.faceNormBrackets' does not depend on any axioms
+'A15Checks.exponentialTail' does not depend on any axioms
+'A15Checks.interpolationMargins' does not depend on any axioms
+'A15Checks.boxCount' does not depend on any axioms
+'A15Checks.seriesMass' does not depend on any axioms
+'A15Checks.kernelSizes' does not depend on any axioms
+'A15Checks.rowAllowance' does not depend on any axioms
+'A15Checks.roundBudget' does not depend on any axioms
+'A15Checks.physicalFactor' does not depend on any axioms
+'A15Checks.gridSize' does not depend on any axioms
